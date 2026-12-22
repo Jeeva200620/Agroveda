@@ -539,6 +539,14 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) { console.log("Weather failed"); }
     }
 
+    function getSavedCity() {
+        const preferred = localStorage.getItem('agroveda_preferred_city');
+        if (preferred) return preferred;
+        const locText = (profileCardLocation && profileCardLocation.textContent) ? profileCardLocation.textContent.trim() : '';
+        const city = locText.split(',')[0].trim();
+        return city || 'Madurai';
+    }
+
     function initGeoLocation(target = 'widget') {
         const errorMsg = "Locating...";
         if (target === 'widget') document.getElementById('weather-city').textContent = errorMsg;
@@ -551,24 +559,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 else fetchDetailedWeather(null, latitude, longitude);
             }, error => {
                 console.log("Geo error:", error.code, error.message);
-                // The improvement: If we are in debug/local and geoloc fails, try to use a more sensible default or prompt.
-                // For now, let's use 'Madurai' as the preferred default for the user since they mentioned it.
-                if (target === 'widget') updateWeatherWidget('Madurai');
-                else fetchDetailedWeather('Madurai');
+                const fallbackCity = getSavedCity();
+                if (target === 'widget') updateWeatherWidget(fallbackCity);
+                else fetchDetailedWeather(fallbackCity);
                 
                 if (error.code === 1) {
                     console.log("User denied location access.");
                 }
-            }, { timeout: 10000 });
+            }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
         } else {
-            if (target === 'widget') updateWeatherWidget('Madurai');
-            else fetchDetailedWeather('Madurai');
+            const fallbackCity = getSavedCity();
+            if (target === 'widget') updateWeatherWidget(fallbackCity);
+            else fetchDetailedWeather(fallbackCity);
         }
     }
 
     weatherNav.addEventListener('click', () => {
         switchView('weather');
-        initGeoLocation('hub');
+        fetchDetailedWeather(getSavedCity());
     });
 
     const detectBtn = document.getElementById('detect-location-btn');
@@ -579,7 +587,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (weatherBtnHub) {
         weatherBtnHub.addEventListener('click', () => {
             const city = weatherInputHub.value.trim();
-            if (city) fetchDetailedWeather(city);
+            if (city) {
+                localStorage.setItem('agroveda_preferred_city', city);
+                fetchDetailedWeather(city);
+            }
         });
     }
 
@@ -587,7 +598,10 @@ document.addEventListener('DOMContentLoaded', () => {
         weatherInputHub.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
                 const city = weatherInputHub.value.trim();
-                if (city) fetchDetailedWeather(city);
+                if (city) {
+                    localStorage.setItem('agroveda_preferred_city', city);
+                    fetchDetailedWeather(city);
+                }
             }
         });
     }
@@ -1352,7 +1366,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Update profile display on load
     updateProfileCardData();
     updateUITranslation(currentLanguage);
-    initGeoLocation(); // Start live location detection immediately
+    updateWeatherWidget(getSavedCity());
 
     // Session checking on load
     if (supabaseClient && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY') {
