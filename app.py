@@ -26,8 +26,7 @@ GROQ_MODELS = [
 try:
     from weather_fetcher import get_weather_data
 except ImportError:
-    def get_market_prices(force_refresh=False): return [] # Placeholder for now
-    def get_weather_data(city="Chennai"): return None
+    def get_weather_data(city=None, lat=None, lon=None): return None
 
 def get_llm_response(user_query, language='en', market_context=None, weather_context=None):
     if not client:
