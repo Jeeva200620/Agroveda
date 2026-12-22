@@ -1,23 +1,10 @@
----
-title: Agroveda
-emoji: 🌿
-colorFrom: green
-colorTo: green
-sdk: docker
-app_port: 7860
-pinned: true
----
-
 # 🌿 AgroVeda - AI-Powered Agricultural Expert System
 
 <div align="center">
 
-[![🚀 Live Demo](https://img.shields.io/badge/🤗%20Live%20Demo-Hugging%20Face-brightgreen?style=for-the-badge&logo=huggingface)](https://huggingface.co/spaces/jeevakm/agroveda)
-[![Python](https://img.shields.io/badge/Python-3.10-blue?style=for-the-badge&logo=python)](https://python.org)
+[![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge&logo=python)](https://python.org)
 [![Flask](https://img.shields.io/badge/Flask-Backend-black?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com)
 [![Groq](https://img.shields.io/badge/Groq-Llama%203.3%2070B-orange?style=for-the-badge)](https://groq.com)
-
-### 🌐 Try it Live: [https://huggingface.co/spaces/jeevakm/agroveda](https://huggingface.co/spaces/jeevakm/agroveda)
 
 </div>
 
@@ -141,28 +128,4 @@ WEATHER_API_KEY=your_openweathermap_api_key
 ```bash
 python app.py
 ```
-Open `http://127.0.0.1:5000` in your web browser.
-
----
-
-## ☁️ Deployment on Hugging Face Spaces
-
-The repository is configured for free production deployment on **Hugging Face Spaces** using the **Docker SDK**:
-
-1. **Docker Containerization**: Includes a [Dockerfile](file:///c:/Users/Jeeva/agri_chat_bot/Dockerfile) configuring the python environment, installing dependencies, and exposing port `7860`.
-2. **Git LFS Enabled**: Large files like the TensorFlow model (`.h5`) and image assets are configured to be stored via Git Large File Storage (LFS).
-3. **Deployment Steps**:
-   - Create a **New Space** on Hugging Face.
-   - Choose **Docker** as the Space SDK and **Blank** as the template.
-   - Add your Hugging Face Space repository as a Git remote:
-     ```bash
-     git remote add hf https://huggingface.co/spaces/<YOUR_HF_USERNAME>/<SPACE_NAME>
-     ```
-   - Push your code:
-     ```bash
-     git push -f hf main
-     ```
-   - Go to your Space **Settings**, scroll to **Variables and secrets**, and add your secrets:
-     * `GROQ_API_KEY`
-     * `WEATHER_API_KEY`
-   - Hugging Face will build your Docker image and run the application automatically.
+Open `http://127.0.0.1:7860` in your web browser.
